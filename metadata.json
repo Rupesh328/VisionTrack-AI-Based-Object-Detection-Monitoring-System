@@ -1,0 +1,6 @@
+{
+  "name": "VisionTrack",
+  "description": "YOLO v8 Object Detection Workbench for static images, video streams, and live camera feeds.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

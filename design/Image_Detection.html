@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Detection — VisionTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="18120524fe5ac6e4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006C4A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#82F5C1',
+        'on-secondary-container': '#003825',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#5C1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FC',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FC',
+        'surface-dim': '#D8DADD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F7',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E6E8EB',
+        'surface-container-highest': '#E0E3E6',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F4',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row bg-surface">
+    <!-- Persistent Left Navigation Rail (Identical Shell) -->
+    <aside class="w-full md:w-60 shrink-0 bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline-variant flex flex-col justify-between min-h-0 md:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-5 border-b border-outline-variant flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">VisionTrack</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">YOLO v8 Workbench</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-3 flex flex-col gap-1">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Home Dashboard</span>
+          </a>
+          <a href="../image-detection/ImageDetection.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-surface-variant text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image_search</span>
+            <span>Image Detection</span>
+          </a>
+          <a href="#video-detection" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+            <span>Video Detection</span>
+          </a>
+          <a href="#live-camera" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+            <span>Live Camera Detection</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span>Detection Analytics</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Detection History</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant hidden md:flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant">Model Engine</span>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">YOLOv8n Ready</span>
+          </span>
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">COCO 80-Class Pretrained</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Shell Header (Identical Header Action Slot) -->
+      <header class="h-14 px-6 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-on-surface">Image Detection</h1>
+          <span class="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-sm border border-outline-variant">JPG / JPEG / PNG</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span id="header-conf-readout">Conf: 0.50</span>
+            <span>•</span>
+            <span>CPU/CUDA Auto</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <label for="image-upload-input" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="cursor-pointer inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Detection</span>
+            <input id="image-upload-input" type="file" accept=".jpg,.jpeg,.png" class="sr-only">
+          </label>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-7xl w-full mx-auto">
+        <!-- Validation Alert Banner (Hidden by default, shown on invalid file type) -->
+        <div id="file-error-banner" class="hidden items-center justify-between gap-3 px-4 py-3 rounded bg-error-container text-on-error-container border border-error">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span id="file-error-text" class="font-body text-body-md">Unsupported file format. Please upload a valid JPG, JPEG, or PNG image.</span>
+          </div>
+          <button type="button" id="dismiss-error-btn" class="font-label text-label-md underline">Dismiss</button>
+        </div>
+
+        <!-- Sample Scene Switcher + Export Bar -->
+        <section aria-label="Input Source and Export Controls" class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-label text-label-md text-on-surface-variant">Sample Scenes:</span>
+            <button type="button" data-scene="street" class="scene-btn px-3 py-1.5 rounded border border-primary bg-surface-variant text-primary font-label text-label-md transition-colors duration-state-change">
+              Urban Intersection
+            </button>
+            <button type="button" data-scene="warehouse" class="scene-btn px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+              Warehouse Logistics
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- COMPONENT: button-secondary-with-icon -->
+            <button id="download-image-btn" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Download Annotated Image</span>
+            </button>
+            <button id="export-csv-btn" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV Summary</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Split Workbench: Detection Canvas (7 cols) + Live Inspector (5 cols) -->
+        <section aria-label="Detection Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Annotated Image Canvas -->
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-title text-title-md text-on-surface" id="active-filename">street_crosswalk_01.jpg</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-sm tabular-nums" id="image-dimensions">1280 × 720 px</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary tabular-nums" id="inference-latency">28 ms</span>
+            </header>
+
+            <!-- Image + Bounding Box Overlay Stage -->
+            <div class="relative w-full aspect-video bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+              <img id="detection-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAW_Q9t2z8E0EmjuvGxVK_RsEGMnTP_dSC8KLaHW2ruDs0-MM3ycXE2QErv4Cr-age1lhxKzUv6Cdqnil9YmoaCcgh0xdUIoRb4C899ULyGxfcjBQe4x8F16OZdep78aebtNKDT3rSJT3I5QOJcaheva6WpDGEVnnTOewDQyiWTDRgxAEjc1e1qTNIj58kj28eJHrxvGxozmqX8zreKFB366VGUzawGncOyV__Y-ZdNW8xNp8soD7PAATs0-gNCvg" alt="Daytime urban street intersection with pedestrians, sedans, cyclist, and traffic light" class="w-full h-full object-cover block" data-stitch-original-src="dc21122db2f676a9===../../images/sample_street_traffic.jpg">
+              <div id="bbox-overlay-layer" class="absolute inset-0 pointer-events-none"></div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-2 pt-1 text-on-surface-variant">
+              <span class="font-body text-body-sm" id="canvas-status-line">Showing 7 detected objects at ≥ 0.50 confidence</span>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                  <span>person</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-secondary inline-block" aria-hidden="true"></span>
+                  <span>vehicle</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-tertiary inline-block" aria-hidden="true"></span>
+                  <span>object</span>
+                </span>
+              </div>
+            </footer>
+          </div>
+
+          <!-- Right: Threshold Controls, Counts & Bounding Box Table -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <!-- Confidence Threshold Control -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+              <!-- COMPONENT: slider-continuous -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confidence Threshold</span>
+                  <span id="conf-value-display" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">0.50</span>
+                </div>
+                <input id="confidence-slider" type="range" min="0.10" max="0.95" value="0.50" step="0.05" class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary">
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">0.10 (Recall)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">0.95 (Precision)</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Live Object Count Summary -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Objects</span>
+                <span id="total-objects-count" class="font-headline text-headline-lg text-on-surface tabular-nums">7</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Classes</span>
+                <span id="unique-classes-count" class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Avg. Score</span>
+                <span id="avg-conf-score" class="font-headline text-headline-lg text-secondary tabular-nums">0.85</span>
+              </div>
+            </div>
+
+            <!-- Class-Wise Object Counts -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+              <h2 class="font-title text-title-md text-on-surface">Class-Wise Count</h2>
+              <div id="class-distribution-list" class="flex flex-col gap-2.5"></div>
+            </div>
+
+            <!-- Detected Objects Table -->
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-3.5 py-2 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Class</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-2 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Confidence</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-2 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">BBox (x, y, w, h)</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="detections-table-body" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="dc21122db2f676a9===../../images/sample_street_traffic.jpg|||bb2bbd6e055aa621===../../images/sample_warehouse_logistics.jpg">
+    (function () {
+      const SCENES = {
+        street: {
+          filename: 'street_crosswalk_01.jpg',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrAW_Q9t2z8E0EmjuvGxVK_RsEGMnTP_dSC8KLaHW2ruDs0-MM3ycXE2QErv4Cr-age1lhxKzUv6Cdqnil9YmoaCcgh0xdUIoRb4C899ULyGxfcjBQe4x8F16OZdep78aebtNKDT3rSJT3I5QOJcaheva6WpDGEVnnTOewDQyiWTDRgxAEjc1e1qTNIj58kj28eJHrxvGxozmqX8zreKFB366VGUzawGncOyV__Y-ZdNW8xNp8soD7PAATs0-gNCvg',
+          alt: 'Daytime urban street intersection with pedestrians, sedans, cyclist, and traffic light',
+          dimensions: '1280 × 720 px',
+          latency: '28 ms',
+          detections: [
+            { label: 'person', conf: 0.94, box: [14, 38, 12, 44], px: '[179, 274, 154, 317]', tone: 'primary' },
+            { label: 'person', conf: 0.91, box: [31, 41, 11, 41], px: '[397, 295, 141, 295]', tone: 'primary' },
+            { label: 'car', conf: 0.89, box: [48, 46, 24, 26], px: '[614, 331, 307, 187]', tone: 'secondary' },
+            { label: 'car', conf: 0.86, box: [73, 49, 21, 24], px: '[934, 353, 269, 173]', tone: 'secondary' },
+            { label: 'bicycle', conf: 0.82, box: [60, 56, 13, 25], px: '[768, 403, 166, 180]', tone: 'secondary' },
+            { label: 'traffic light', conf: 0.78, box: [43, 10, 6, 16], px: '[550, 72, 77, 115]', tone: 'tertiary' },
+            { label: 'person', conf: 0.74, box: [62, 45, 9, 32], px: '[794, 324, 115, 230]', tone: 'primary' },
+            { label: 'traffic light', conf: 0.42, box: [78, 14, 5, 14], px: '[998, 101, 64, 101]', tone: 'tertiary' }
+          ]
+        },
+        warehouse: {
+          filename: 'warehouse_aisle_b.jpg',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrCd93X2jzoONQoMhBXYpMWwjfrx5GX_zVCBRHEjyecTa7g5k_82BHToFhh8ye5FaH0t0tllfnjp9QqWvNMKOFYjAPZnGAnax-J4u0AUh_MFNHhdTf0k0dhFMjZqj3JaTAd6PaXrm5qRCZ1HQHjdVCoc-m75BDBD8lWU3x527qYimTKMyDDf09Uw8zc7wOXJJA-gH4QSUaRADVzu-4Etd9_cjzab6NcBg6u3U7fqwf3Trf0mydyr_zxDGlAzjTj8TTwva2nN',
+          alt: 'Bright modern warehouse aisle with forklift, cardboard boxes, and workers',
+          dimensions: '1280 × 720 px',
+          latency: '31 ms',
+          detections: [
+            { label: 'person', conf: 0.93, box: [22, 36, 12, 46], px: '[282, 259, 154, 331]', tone: 'primary' },
+            { label: 'forklift', conf: 0.90, box: [44, 39, 26, 38], px: '[563, 281, 333, 274]', tone: 'secondary' },
+            { label: 'box', conf: 0.87, box: [10, 52, 14, 24], px: '[128, 374, 179, 173]', tone: 'tertiary' },
+            { label: 'box', conf: 0.83, box: [74, 48, 18, 28], px: '[947, 346, 230, 202]', tone: 'tertiary' },
+            { label: 'person', conf: 0.79, box: [68, 40, 10, 39], px: '[870, 288, 128, 281]', tone: 'primary' },
+            { label: 'box', conf: 0.46, box: [81, 31, 12, 16], px: '[1037, 223, 154, 115]', tone: 'tertiary' }
+          ]
+        }
+      };
+
+      const TONE_CLASSES = {
+        primary: { border: 'border-primary', badge: 'bg-primary text-on-primary', bar: 'bg-primary' },
+        secondary: { border: 'border-secondary', badge: 'bg-secondary text-on-secondary', bar: 'bg-secondary' },
+        tertiary: { border: 'border-tertiary', badge: 'bg-tertiary text-on-tertiary', bar: 'bg-tertiary' }
+      };
+
+      let activeSceneKey = 'street';
+      let threshold = 0.50;
+
+      const slider = document.getElementById('confidence-slider');
+      const confDisplay = document.getElementById('conf-value-display');
+      const headerConf = document.getElementById('header-conf-readout');
+      const previewImg = document.getElementById('detection-preview-img');
+      const overlayLayer = document.getElementById('bbox-overlay-layer');
+      const tableBody = document.getElementById('detections-table-body');
+      const classList = document.getElementById('class-distribution-list');
+      const totalCountEl = document.getElementById('total-objects-count');
+      const uniqueCountEl = document.getElementById('unique-classes-count');
+      const avgScoreEl = document.getElementById('avg-conf-score');
+      const statusLine = document.getElementById('canvas-status-line');
+      const filenameEl = document.getElementById('active-filename');
+      const dimsEl = document.getElementById('image-dimensions');
+      const latencyEl = document.getElementById('inference-latency');
+      const fileInput = document.getElementById('image-upload-input');
+      const errorBanner = document.getElementById('file-error-banner');
+      const dismissErrorBtn = document.getElementById('dismiss-error-btn');
+
+      function renderDetections() {
+        const scene = SCENES[activeSceneKey];
+        const visible = scene.detections.filter((d) => d.conf >= threshold);
+
+        confDisplay.textContent = threshold.toFixed(2);
+        headerConf.textContent = 'Conf: ' + threshold.toFixed(2);
+        totalCountEl.textContent = String(visible.length);
+
+        const counts = {};
+        const tones = {};
+        let confSum = 0;
+        visible.forEach((d) => {
+          counts[d.label] = (counts[d.label] || 0) + 1;
+          tones[d.label] = d.tone;
+          confSum += d.conf;
+        });
+
+        const uniqueClasses = Object.keys(counts);
+        uniqueCountEl.textContent = String(uniqueClasses.length);
+        avgScoreEl.textContent = visible.length ? (confSum / visible.length).toFixed(2) : '0.00';
+        statusLine.textContent = `Showing ${visible.length} detected objects at ≥ ${threshold.toFixed(2)} confidence`;
+
+        // Render bounding boxes
+        overlayLayer.innerHTML = visible.map((d) => {
+          const style = TONE_CLASSES[d.tone] || TONE_CLASSES.primary;
+          const [x, y, w, h] = d.box;
+          return `
+            <div class="absolute border-2 ${style.border} rounded-sm" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;">
+              <span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm ${style.badge} font-mono text-mono-sm whitespace-nowrap tabular-nums">
+                ${d.label} ${d.conf.toFixed(2)}
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        // Render class distribution bars
+        if (uniqueClasses.length === 0) {
+          classList.innerHTML = '<p class="font-body text-body-sm text-on-surface-variant">No detections meet the current confidence threshold.</p>';
+        } else {
+          classList.innerHTML = uniqueClasses.map((cls) => {
+            const count = counts[cls];
+            const pct = Math.round((count / visible.length) * 100);
+            const barClass = (TONE_CLASSES[tones[cls]] || TONE_CLASSES.primary).bar;
+            return `
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface">${cls}</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${count} (${pct}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-low rounded-sm overflow-hidden">
+                  <div class="h-full ${barClass} rounded-sm" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Render table rows
+        tableBody.innerHTML = visible.map((d) => `
+          <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+            <td class="px-3.5 py-2 text-on-surface">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">${d.label}</span>
+            </td>
+            <td class="px-3.5 py-2 text-secondary tabular-nums">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">${d.conf.toFixed(2)}</span>
+            </td>
+            <td class="px-3.5 py-2 text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">${d.px}</span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      slider.addEventListener('input', (e) => {
+        threshold = parseFloat(e.target.value);
+        renderDetections();
+      });
+
+      document.querySelectorAll('.scene-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSceneKey = btn.dataset.scene;
+          const scene = SCENES[activeSceneKey];
+          previewImg.src = scene.src;
+          previewImg.alt = scene.alt;
+          filenameEl.textContent = scene.filename;
+          dimsEl.textContent = scene.dimensions;
+          latencyEl.textContent = scene.latency;
+
+          document.querySelectorAll('.scene-btn').forEach((b) => {
+            const isActive = b.dataset.scene === activeSceneKey;
+            b.className = isActive
+              ? 'scene-btn px-3 py-1.5 rounded border border-primary bg-surface-variant text-primary font-label text-label-md transition-colors duration-state-change'
+              : 'scene-btn px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change';
+          });
+          renderDetections();
+        });
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const valid = /\.(jpe?g|png)$/i.test(file.name);
+        if (!valid) {
+          errorBanner.classList.remove('hidden');
+          errorBanner.classList.add('flex');
+          return;
+        }
+        errorBanner.classList.add('hidden');
+        errorBanner.classList.remove('flex');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          previewImg.src = ev.target.result;
+          filenameEl.textContent = file.name;
+          renderDetections();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      dismissErrorBtn.addEventListener('click', () => {
+        errorBanner.classList.add('hidden');
+        errorBanner.classList.remove('flex');
+      });
+
+      renderDetections();
+    })();
+  </script>
+
+
+</body></html>

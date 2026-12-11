@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Detection — VisionTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="18120524fe5ac6e4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006C4A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#82F5C1',
+        'on-secondary-container': '#003825',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#5C1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FC',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FC',
+        'surface-dim': '#D8DADD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F7',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E6E8EB',
+        'surface-container-highest': '#E0E3E6',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F4',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row bg-surface">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-full md:w-60 shrink-0 bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline-variant flex flex-col justify-between min-h-0 md:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-5 border-b border-outline-variant flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">VisionTrack</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">YOLO v8 Workbench</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-3 flex flex-col gap-1">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Home Dashboard</span>
+          </a>
+          <a href="../image-detection/ImageDetection.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image_search</span>
+            <span>Image Detection</span>
+          </a>
+          <a href="../video-detection/VideoDetection.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-surface-variant text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+            <span>Video Detection</span>
+          </a>
+          <a href="../live-camera-detection/LiveCameraDetection.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+            <span>Live Camera Detection</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span>Detection Analytics</span>
+          </a>
+          <a href="../detection-history/DetectionHistory.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Detection History</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant hidden md:flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant">Model Engine</span>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">YOLOv8n Ready</span>
+          </span>
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">COCO 80-Class Pretrained</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 px-6 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-on-surface">Video Detection</h1>
+          <span class="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-sm border border-outline-variant">MP4 / AVI / MOV</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span id="video-conf-header">Conf: 0.50</span>
+            <span>•</span>
+            <span>CPU/CUDA Auto</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <label for="video-upload-input" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="cursor-pointer inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Detection</span>
+            <input id="video-upload-input" type="file" accept=".mp4,.avi,.mov" class="sr-only">
+          </label>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-7xl w-full mx-auto">
+        <!-- Pipeline Toolbar -->
+        <section aria-label="Video Processing Controls" class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-label text-label-md text-on-surface-variant">Frame Stride:</span>
+            <select aria-label="Frame sampling stride" class="rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="1">Every Frame (1×)</option>
+              <option value="2">Every 2nd Frame (2×)</option>
+              <option value="5">Every 5th Frame (5×)</option>
+            </select>
+            <span class="font-mono text-mono-sm text-secondary bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-sm tabular-nums">
+              480 / 480 frames processed
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- COMPONENT: button-secondary-with-icon -->
+            <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Download Annotated MP4</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV Summary</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Split Workbench: Video Player (7 cols) + Frame Telemetry (5 cols) -->
+        <section aria-label="Video Detection Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-title text-title-md text-on-surface" id="video-filename">highway_cam_north.mp4</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-sm tabular-nums">1280 × 720 • 24 FPS</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary tabular-nums">32.4 FPS Inference</span>
+            </header>
+
+            <!-- Video Frame Stage -->
+            <div class="relative w-full aspect-video bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW_Q9t2z8E0EmjuvGxVK_RsEGMnTP_dSC8KLaHW2ruDs0-MM3ycXE2QErv4Cr-age1lhxKzUv6Cdqnil9YmoaCcgh0xdUIoRb4C899ULyGxfcjBQe4x8F16OZdep78aebtNKDT3rSJT3I5QOJcaheva6WpDGEVnnTOewDQyiWTDRgxAEjc1e1qTNIj58kj28eJHrxvGxozmqX8zreKFB366VGUzawGncOyV__Y-ZdNW8xNp8soD7PAATs0-gNCvg" alt="Processed video frame showing detected vehicles and pedestrians" class="w-full h-full object-cover block" data-stitch-original-src="dc21122db2f676a9===../../images/sample_street_traffic.jpg">
+              <div id="video-bbox-layer" class="absolute inset-0 pointer-events-none"></div>
+            </div>
+
+            <!-- Frame Scrubber & Playback Controls -->
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <button id="play-pause-btn" type="button" aria-label="Play or pause video" class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                    <span id="play-pause-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                  </button>
+                  <span id="frame-counter" class="font-mono text-mono-sm text-on-surface tabular-nums">Frame 142 / 480</span>
+                </div>
+                <span id="time-counter" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:05.9 / 00:20.0</span>
+              </div>
+              <input id="frame-scrubber" type="range" min="1" max="480" value="142" aria-label="Video frame scrubber" class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary">
+            </div>
+          </div>
+
+          <!-- Right Inspector -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+              <!-- COMPONENT: slider-continuous -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confidence Threshold</span>
+                  <span id="video-conf-display" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">0.50</span>
+                </div>
+                <input id="video-conf-slider" type="range" min="0.10" max="0.95" value="0.50" step="0.05" class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary">
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">0.10 (Recall)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">0.95 (Precision)</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Frame Objects</span>
+                <span id="video-frame-count" class="font-headline text-headline-lg text-on-surface tabular-nums">7</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Detections</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">342</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Avg. FPS</span>
+                <span class="font-headline text-headline-lg text-secondary tabular-nums">32.4</span>
+              </div>
+            </div>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-3.5 py-2 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Class</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-2 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Frame Count</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-2 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Mean Conf</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="video-table-body" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DETECTIONS = [
+        { label: 'person', conf: 0.94, box: [14, 38, 12, 44], tone: 'primary' },
+        { label: 'person', conf: 0.91, box: [31, 41, 11, 41], tone: 'primary' },
+        { label: 'car', conf: 0.89, box: [48, 46, 24, 26], tone: 'secondary' },
+        { label: 'car', conf: 0.86, box: [73, 49, 21, 24], tone: 'secondary' },
+        { label: 'bicycle', conf: 0.82, box: [60, 56, 13, 25], tone: 'secondary' },
+        { label: 'traffic light', conf: 0.78, box: [43, 10, 6, 16], tone: 'tertiary' },
+        { label: 'person', conf: 0.74, box: [62, 45, 9, 32], tone: 'primary' }
+      ];
+      const TONE_CLASSES = {
+        primary: { border: 'border-primary', badge: 'bg-primary text-on-primary' },
+        secondary: { border: 'border-secondary', badge: 'bg-secondary text-on-secondary' },
+        tertiary: { border: 'border-tertiary', badge: 'bg-tertiary text-on-tertiary' }
+      };
+
+      let threshold = 0.50;
+      let playing = false;
+      let timer = null;
+
+      const slider = document.getElementById('video-conf-slider');
+      const confDisplay = document.getElementById('video-conf-display');
+      const confHeader = document.getElementById('video-conf-header');
+      const bboxLayer = document.getElementById('video-bbox-layer');
+      const frameCountEl = document.getElementById('video-frame-count');
+      const tableBody = document.getElementById('video-table-body');
+      const scrubber = document.getElementById('frame-scrubber');
+      const frameCounter = document.getElementById('frame-counter');
+      const timeCounter = document.getElementById('time-counter');
+      const playBtn = document.getElementById('play-pause-btn');
+      const playIcon = document.getElementById('play-pause-icon');
+
+      function render() {
+        const visible = DETECTIONS.filter((d) => d.conf >= threshold);
+        confDisplay.textContent = threshold.toFixed(2);
+        confHeader.textContent = 'Conf: ' + threshold.toFixed(2);
+        frameCountEl.textContent = String(visible.length);
+
+        bboxLayer.innerHTML = visible.map((d) => {
+          const s = TONE_CLASSES[d.tone] || TONE_CLASSES.primary;
+          const [x, y, w, h] = d.box;
+          return `<div class="absolute border-2 ${s.border} rounded-sm" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;"><span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm ${s.badge} font-mono text-mono-sm whitespace-nowrap tabular-nums">${d.label} ${d.conf.toFixed(2)}</span></div>`;
+        }).join('');
+
+        const grouped = {};
+        visible.forEach((d) => {
+          if (!grouped[d.label]) grouped[d.label] = { count: 0, sum: 0 };
+          grouped[d.label].count += 1;
+          grouped[d.label].sum += d.conf;
+        });
+
+        tableBody.innerHTML = Object.keys(grouped).map((cls) => {
+          const g = grouped[cls];
+          return `
+            <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-3.5 py-2 text-on-surface"><span class="font-body text-body-sm">${cls}</span></td>
+              <td class="px-3.5 py-2 text-on-surface tabular-nums"><span class="font-mono text-mono-md">${g.count}</span></td>
+              <td class="px-3.5 py-2 text-secondary tabular-nums"><span class="font-mono text-mono-md">${(g.sum / g.count).toFixed(2)}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      slider.addEventListener('input', (e) => {
+        threshold = parseFloat(e.target.value);
+        render();
+      });
+
+      scrubber.addEventListener('input', (e) => {
+        const f = parseInt(e.target.value, 10);
+        frameCounter.textContent = `Frame ${f} / 480`;
+        const sec = (f / 24).toFixed(1).padStart(4, '0');
+        timeCounter.textContent = `00:${sec} / 00:20.0`;
+      });
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playIcon.textContent = playing ? 'pause' : 'play_arrow';
+        if (playing) {
+          timer = setInterval(() => {
+            let next = (parseInt(scrubber.value, 10) % 480) + 1;
+            scrubber.value = next;
+            scrubber.dispatchEvent(new Event('input'));
+          }, 120);
+        } else {
+          clearInterval(timer);
+        }
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

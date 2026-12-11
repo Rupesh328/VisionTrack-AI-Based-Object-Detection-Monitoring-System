@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — VisionTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="18120524fe5ac6e4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006C4A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#82F5C1',
+        'on-secondary-container': '#003825',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#5C1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FC',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FC',
+        'surface-dim': '#D8DADD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F7',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E6E8EB',
+        'surface-container-highest': '#E0E3E6',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F4',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row bg-surface">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-full md:w-60 shrink-0 bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline-variant flex flex-col justify-between min-h-0 md:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-5 border-b border-outline-variant flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">VisionTrack</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">YOLO v8 Workbench</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-3 flex flex-col gap-1">
+          <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-surface-variant text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Home Dashboard</span>
+          </a>
+          <a href="../image-detection/ImageDetection.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image_search</span>
+            <span>Image Detection</span>
+          </a>
+          <a href="#video-detection" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+            <span>Video Detection</span>
+          </a>
+          <a href="#live-camera" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+            <span>Live Camera Detection</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span>Detection Analytics</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Detection History</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant hidden md:flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant">Model Engine</span>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">YOLOv8n Ready</span>
+          </span>
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">COCO 80-Class Pretrained</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Shell Header -->
+      <header class="h-14 px-6 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-on-surface">Home Dashboard</h1>
+          <span class="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-sm border border-outline-variant">OpenCV 4.9 • PyTorch 2.3</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span>Conf: 0.50</span>
+            <span>•</span>
+            <span>CPU/CUDA Auto</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../image-detection/ImageDetection.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Detection</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+        <!-- KPI Summary Strip -->
+        <section aria-label="System Telemetry Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Objects Detected</h2>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">center_focus_strong</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">1,482</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">+12.4%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Across 18 COCO classes</p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Inference Sessions</h2>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">layers</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">42</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">29 img / 13 vid</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Saved in local session store</p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Avg. Frame Latency</h2>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">speed</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">28 ms</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">35.7 FPS</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">640×640 input resolution</p>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mean Confidence</h2>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">verified</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">0.84</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">≥ 0.50 gate</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pretrained COCO baseline</p>
+          </article>
+        </section>
+
+        <!-- Detection Modules -->
+        <section aria-label="Detection Workflows" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Detection Pipelines</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Select an inference input source</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Image Object Detection</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">JPG, JPEG, PNG static frames</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">image_search</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Upload images to render YOLO bounding boxes, class counts, confidence filtering, and downloadable annotated outputs.
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-on-surface-variant">Single-frame</span>
+                <a href="../image-detection/ImageDetection.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Open Image Workbench</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Video Object Detection</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">MP4, AVI, MOV frame-by-frame</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">videocam</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Process uploaded video streams frame by frame with OpenCV, track per-frame counts, and export annotated MP4 files.
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-on-surface-variant">Batch stream</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Open Video Pipeline</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Live Camera Detection</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Real-time OpenCV webcam feed</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">sensors</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Capture live camera frames with start/stop controls, real-time bounding boxes, FPS telemetry, and instant class tallies.
+              </p>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-secondary">Device 0 Ready</span>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Start Camera Stream</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bottom Analytics + Recent Sessions Split -->
+        <section aria-label="Analytics and Recent Sessions" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Class Distribution Chart -->
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Class-Wise Distribution</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Top detected categories across recent runs</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">n = 1,482</span>
+            </header>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-body text-on-surface">person</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">614 (41.4%)</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-low rounded-sm overflow-hidden">
+                  <div class="h-full bg-primary rounded-sm" style="width: 82%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-body text-on-surface">car</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">418 (28.2%)</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-low rounded-sm overflow-hidden">
+                  <div class="h-full bg-primary-container rounded-sm" style="width: 58%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-body text-on-surface">traffic light</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">164 (11.1%)</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-low rounded-sm overflow-hidden">
+                  <div class="h-full bg-secondary rounded-sm" style="width: 26%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-body text-on-surface">bicycle</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">129 (8.7%)</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-low rounded-sm overflow-hidden">
+                  <div class="h-full bg-secondary rounded-sm" style="width: 20%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-body text-on-surface">truck</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">92 (6.2%)</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-low rounded-sm overflow-hidden">
+                  <div class="h-full bg-tertiary rounded-sm" style="width: 14%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Detection History Table -->
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Recent Detection Sessions</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Latest processed images and video clips</p>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span class="font-label text-label-md">Export CSV Summary</span>
+              </button>
+            </header>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Source File</span>
+                    </th>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Mode</span>
+                    </th>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Objects</span>
+                    </th>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Timestamp</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 text-on-surface">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">street_crosswalk_01.jpg</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Image</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface tabular-nums">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md">11</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">21:48:12</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 text-on-surface">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">highway_cam_north.mp4</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Video</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface tabular-nums">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md">342</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">20:15:04</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 text-on-surface">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">warehouse_aisle_b.jpg</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Image</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface tabular-nums">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md">9</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">18:32:49</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 text-on-surface">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">webcam_stream_04</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Live</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface tabular-nums">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md">64</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">17:09:21</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

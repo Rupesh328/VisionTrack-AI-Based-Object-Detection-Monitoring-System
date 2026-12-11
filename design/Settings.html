@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — VisionTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="18120524fe5ac6e4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006C4A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#82F5C1',
+        'on-secondary-container': '#003825',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#5C1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FC',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FC',
+        'surface-dim': '#D8DADD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F7',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E6E8EB',
+        'surface-container-highest': '#E0E3E6',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F4',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col md:flex-row bg-surface">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-full md:w-60 shrink-0 bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline-variant flex flex-col justify-between min-h-0 md:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-5 border-b border-outline-variant flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">VisionTrack</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">YOLO v8 Workbench</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-3 flex flex-col gap-1">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Home Dashboard</span>
+          </a>
+          <a href="../image-detection/ImageDetection.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image_search</span>
+            <span>Image Detection</span>
+          </a>
+          <a href="../video-detection/VideoDetection.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+            <span>Video Detection</span>
+          </a>
+          <a href="../live-camera-detection/LiveCameraDetection.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+            <span>Live Camera Detection</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span>Detection Analytics</span>
+          </a>
+          <a href="../detection-history/DetectionHistory.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Detection History</span>
+          </a>
+          <a href="../settings/Settings.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-surface-variant text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant hidden md:flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant">Model Engine</span>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">YOLOv8n Ready</span>
+          </span>
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">COCO 80-Class Pretrained</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 px-6 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-on-surface">Settings</h1>
+          <span class="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-sm border border-outline-variant">Inference &amp; Storage Configuration</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span>Conf: 0.50</span>
+            <span>•</span>
+            <span>CPU/CUDA Auto</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../image-detection/ImageDetection.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Detection</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-4xl w-full mx-auto">
+        <!-- Section 1: YOLO Model & Hardware -->
+        <section aria-label="Model and Hardware Configuration" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-4">
+          <header class="border-b border-outline-variant pb-3 flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">YOLO Model &amp; Runtime</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Pretrained weights selection and PyTorch execution device</p>
+            </div>
+            <span class="font-mono text-mono-sm text-secondary bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-sm">models/yolov8n.pt Verified</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Pretrained Model Weights</span>
+              <select class="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="yolov8n">YOLOv8n (Nano — Fastest Inference)</option>
+                <option value="yolov8s">YOLOv8s (Small — Balanced)</option>
+                <option value="yolov8m">YOLOv8m (Medium — Higher Precision)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Execution Device</span>
+              <select class="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="auto">Auto (CUDA GPU if available, else CPU)</option>
+                <option value="cpu">CPU Only</option>
+                <option value="cuda:0">CUDA GPU 0</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 2: Inference Thresholds -->
+        <section aria-label="Detection Thresholds" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-4">
+          <header class="border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Detection Thresholds</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Default confidence and Non-Maximum Suppression (NMS) parameters</p>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Default Confidence Threshold</span>
+                <span id="settings-conf-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">0.50</span>
+              </div>
+              <input id="settings-conf-slider" type="range" min="0.10" max="0.95" value="0.50" step="0.05" class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary">
+            </label>
+
+            <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">NMS IoU Threshold</span>
+                <span id="settings-iou-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">0.45</span>
+              </div>
+              <input id="settings-iou-slider" type="range" min="0.20" max="0.80" value="0.45" step="0.05" class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 3: Storage & Cleanup -->
+        <section aria-label="Storage and Temporary Files" class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-4">
+          <header class="border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Output &amp; Temporary File Management</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Control local output persistence and automatic temp cleanup</p>
+          </header>
+
+          <div class="flex flex-col gap-3">
+            <label class="flex items-center justify-between gap-4 py-1 cursor-pointer">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Auto-save annotated outputs</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Store processed images and videos in outputs/ with session timestamps</p>
+              </div>
+              <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary">
+            </label>
+
+            <label class="flex items-center justify-between gap-4 py-1 cursor-pointer border-t border-outline-variant pt-3">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Clean temporary upload frames on exit</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Automatically remove intermediate decoded frames after MP4 export</p>
+              </div>
+              <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="pt-3 border-t border-outline-variant flex items-center justify-end gap-3">
+            <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Configuration</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Isolated Destructive Actions -->
+        <section aria-label="Cache and Reset Actions" class="bg-surface-container-lowest border border-error rounded p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-title text-title-md text-error">Clear Temporary Workspace Cache</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Remove cached frames and reset session history logs without deleting model weights.</p>
+          </div>
+          <!-- COMPONENT: button-destructive -->
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-error text-on-error hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear Cache</span>
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const confSlider = document.getElementById('settings-conf-slider');
+      const confVal = document.getElementById('settings-conf-val');
+      const iouSlider = document.getElementById('settings-iou-slider');
+      const iouVal = document.getElementById('settings-iou-val');
+
+      confSlider.addEventListener('input', (e) => {
+        confVal.textContent = parseFloat(e.target.value).toFixed(2);
+      });
+      iouSlider.addEventListener('input', (e) => {
+        iouVal.textContent = parseFloat(e.target.value).toFixed(2);
+      });
+    })();
+  </script>
+
+
+</body></html>
